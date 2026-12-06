@@ -94,3 +94,19 @@ void fb_write_int(int num) {
         fb_write_char(buf[--i]);
     }
 }
+void fb_newline(void) {
+    fb_write_char('\n');
+}
+
+void fb_backspace(void) {
+    if (cursor_x > 0) {
+        cursor_x--;
+    } else if (cursor_y > 0) {
+        cursor_y--;
+        cursor_x = FB_WIDTH - 1;
+    } else {
+        return;
+    }
+    fb_write_cell(cursor_y * FB_WIDTH + cursor_x, ' ', current_fg, current_bg);
+    fb_update_cursor();
+}
